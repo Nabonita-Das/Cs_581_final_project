@@ -29,13 +29,13 @@ Instructor: Dr. Srijita Das
 
 ## At a glance
 
-| | ogbn-arxiv | ogbn-products |
-|---|:---:|:---:|
-| **Margin vs random (AULC, primary test)** | **+1.42** pts · 95% CI [0.95, 1.90] · p < 0.001 | **+2.06** pts · 95% CI [1.69, 2.43] · p = 0.002 |
-| **Labels saved by margin sampling** | **1.76×** fewer | **1.68×** fewer |
-| **Correct & Smooth gain** | +2.7 to +4.8 pts | +4.2 to +6.3 pts |
-| **Best AULC run** | shift-margin + pseudo-labels (60.95%) | margin + pseudo-labels (65.08%) |
-| **Explanations** | occlusion / integrated gradients ≈ 4× random edges; GNNExplainer ≈ random | – |
+|                                           |                                ogbn-arxiv                                 |                  ogbn-products                  |
+| ----------------------------------------- | :-----------------------------------------------------------------------: | :---------------------------------------------: |
+| **Margin vs random (AULC, primary test)** |              **+1.42** pts · 95% CI [0.95, 1.90] · p < 0.001              | **+2.06** pts · 95% CI [1.69, 2.43] · p = 0.002 |
+| **Labels saved by margin sampling**       |                              **1.76×** fewer                              |                 **1.68×** fewer                 |
+| **Correct & Smooth gain**                 |                             +2.7 to +4.8 pts                              |                +4.2 to +6.3 pts                 |
+| **Best AULC run**                         |                   shift-margin + pseudo-labels (60.95%)                   |         margin + pseudo-labels (65.08%)         |
+| **Explanations**                          | occlusion / integrated gradients ≈ 4× random edges; GNNExplainer ≈ random |                        –                        |
 
 > **In one sentence:** choosing labels by margin uncertainty reaches the same accuracy as random labeling with about
 > 40% fewer labels on both graphs, Correct & Smooth adds 3–6 points for free, and integrated gradients (not
@@ -108,37 +108,37 @@ flowchart LR
 
 ## Research questions and hypotheses
 
-| | Question |
-|---|---|
-| **RQ1** | How does test accuracy grow with the number of labeled nodes? |
+|         | Question                                                                                                                                   |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| **RQ1** | How does test accuracy grow with the number of labeled nodes?                                                                              |
 | **RQ2** | Does active selection beat random selection, and do diversity-, graph-, budget- or shift-aware strategies beat plain uncertainty sampling? |
-| **RQ3** | Do pseudo-labeling and label propagation add to active learning, or do they fix the same errors? |
-| **RQ4** | Are GNN explanations faithful and stable, and does the label-selection strategy change them? |
+| **RQ3** | Do pseudo-labeling and label propagation add to active learning, or do they fix the same errors?                                           |
+| **RQ4** | Are GNN explanations faithful and stable, and does the label-selection strategy change them?                                               |
 
-| | Hypothesis | Verdict | Evidence |
-|---|---|---|---|
-| **H1** (primary, declared before the runs) | Margin sampling achieves a higher AULC than random selection | **Supported** | arxiv +1.42 (p < 0.001); products +2.06 (p = 0.002) |
-| **H2** | Shift-aware margin beats plain margin when pool and test differ | **Not supported** | arxiv +0.18 (p = 0.37); products −2.26 (p = 0.007) |
-| **H3** | Correct & Smooth adds accuracy at every budget and overlaps with active learning | **Partly** | helps everywhere; overlaps on arxiv, complements on products |
-| **H4** | Gradient-based explanations are more faithful than GNNExplainer | **Supported** | gradients and occlusion ≈ 4× random; GNNExplainer near random |
+|                                            | Hypothesis                                                                       | Verdict           | Evidence                                                      |
+| ------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- | ------------------------------------------------------------- |
+| **H1** (primary, declared before the runs) | Margin sampling achieves a higher AULC than random selection                     | **Supported**     | arxiv +1.42 (p < 0.001); products +2.06 (p = 0.002)           |
+| **H2**                                     | Shift-aware margin beats plain margin when pool and test differ                  | **Not supported** | arxiv +0.18 (p = 0.37); products −2.26 (p = 0.007)            |
+| **H3**                                     | Correct & Smooth adds accuracy at every budget and overlaps with active learning | **Partly**        | helps everywhere; overlaps on arxiv, complements on products  |
+| **H4**                                     | Gradient-based explanations are more faithful than GNNExplainer                  | **Supported**     | gradients and occlusion ≈ 4× random; GNNExplainer near random |
 
 ---
 
 ## Datasets
 
-| | ogbn-arxiv | ogbn-products |
-|---|---|---|
-| Nodes | 169,343 | 2,449,029 |
-| Edges (undirected) | 1,157,799 | 61,859,140 |
-| Classes | 40 | 47 |
-| Label pool | 90,941 (53.7%) | 196,615 (8.0%) |
-| Test set | 48,603 | 2,213,091 |
-| Split criterion | publication year | sales rank |
-| Edge homophily | 0.65 | 0.81 |
-| Class-prior shift (total variation) | 0.35 | 0.16 |
-| Pool-vs-test domain AUC | 0.80 | 0.78 |
-| Median degree, pool / test | 5 / 9 | 113 / 21 |
-| Classes absent from pool | 0 | 5 |
+|                                     | ogbn-arxiv       | ogbn-products  |
+| ----------------------------------- | ---------------- | -------------- |
+| Nodes                               | 169,343          | 2,449,029      |
+| Edges (undirected)                  | 1,157,799        | 61,859,140     |
+| Classes                             | 40               | 47             |
+| Label pool                          | 90,941 (53.7%)   | 196,615 (8.0%) |
+| Test set                            | 48,603           | 2,213,091      |
+| Split criterion                     | publication year | sales rank     |
+| Edge homophily                      | 0.65             | 0.81           |
+| Class-prior shift (total variation) | 0.35             | 0.16           |
+| Pool-vs-test domain AUC             | 0.80             | 0.78           |
+| Median degree, pool / test          | 5 / 9            | 113 / 21       |
+| Classes absent from pool            | 0                | 5              |
 
 Both datasets come from the [Open Graph Benchmark](https://ogb.stanford.edu/) and are downloaded automatically on
 first use. Label budgets: ogbn-arxiv 455 → 9,094 labels (0.5% to 10% of the pool); ogbn-products 500 → 20,000.
@@ -153,15 +153,15 @@ scratch after every purchase with a fixed recipe, and no validation labels are u
 
 **Selection strategies.**
 
-| Family | Strategies |
-|---|---|
-| Baseline | random |
-| Uncertainty | entropy, margin, BALD |
-| Diversity | core-set, BADGE |
-| Graph structure | degree, AGE |
-| Class balance | balanced entropy |
-| Budget-aware | TypiClust, switch (TypiClust, then margin) |
-| Shift-aware | **shift-margin (ours)** |
+| Family          | Strategies                                 |
+| --------------- | ------------------------------------------ |
+| Baseline        | random                                     |
+| Uncertainty     | entropy, margin, BALD                      |
+| Diversity       | core-set, BADGE                            |
+| Graph structure | degree, AGE                                |
+| Class balance   | balanced entropy                           |
+| Budget-aware    | TypiClust, switch (TypiClust, then margin) |
+| Shift-aware     | **shift-margin (ours)**                    |
 
 Shift-margin weights margin uncertainty by the odds that a pool node resembles the test distribution:
 
@@ -194,13 +194,13 @@ edges, masking messages) and stability across training seeds and budgets.
   budget.
 - **Gate 1:** every model is trained on all pool labels and compared with the published OGB leaderboard.
 
-| Gate 1 | Published | Ours | |
-|---|---|---|---|
-| ogbn-arxiv MLP | 55.50% | 55.93% | pass |
-| ogbn-arxiv SIGN (vs GCN) | 71.74% | 70.15% | – |
-| ogbn-arxiv GraphSAGE | 71.49% | 69.16% | below |
-| ogbn-products MLP | 61.06% | 61.27% | pass |
-| ogbn-products SIGN | 80.52% | 74.47% | below |
+| Gate 1                   | Published | Ours   |       |
+| ------------------------ | --------- | ------ | ----- |
+| ogbn-arxiv MLP           | 55.50%    | 55.93% | pass  |
+| ogbn-arxiv SIGN (vs GCN) | 71.74%    | 70.15% | –     |
+| ogbn-arxiv GraphSAGE     | 71.49%    | 69.16% | below |
+| ogbn-products MLP        | 61.06%    | 61.27% | pass  |
+| ogbn-products SIGN       | 80.52%    | 74.47% | below |
 
 ---
 
@@ -210,37 +210,37 @@ edges, masking messages) and stability across training seeds and budgets.
 
 See the learning curves at the top of this page.
 
-| ogbn-arxiv | 455 | 909 | 1,819 | 4,547 | 9,094 |
-|---|---|---|---|---|---|
-| random | 52.85 | 56.58 | 58.80 | 61.98 | 64.81 |
-| margin | 52.85 | 57.23 | 60.54 | 64.29 | 66.42 |
-| shift-margin | 52.85 | 57.10 | 61.03 | 64.50 | 66.62 |
-| random + C&S | 56.99 | 60.76 | 62.76 | 65.44 | 68.29 |
-| all 90,941 pool labels | | | | | 70.15 |
+| ogbn-arxiv             | 455   | 909   | 1,819 | 4,547 | 9,094 |
+| ---------------------- | ----- | ----- | ----- | ----- | ----- |
+| random                 | 52.85 | 56.58 | 58.80 | 61.98 | 64.81 |
+| margin                 | 52.85 | 57.23 | 60.54 | 64.29 | 66.42 |
+| shift-margin           | 52.85 | 57.10 | 61.03 | 64.50 | 66.62 |
+| random + C&S           | 56.99 | 60.76 | 62.76 | 65.44 | 68.29 |
+| all 90,941 pool labels |       |       |       |       | 70.15 |
 
-| ogbn-products | 500 | 2,000 | 5,000 | 20,000 |
-|---|---|---|---|---|
-| random | 53.88 | 61.05 | 64.81 | 69.41 |
-| margin | 53.88 | 62.58 | 67.75 | 72.97 |
-| margin + pseudo-labels | 54.16 | 62.90 | 68.54 | 73.86 |
-| shift-margin | 53.88 | 57.76 | 65.40 | 72.82 |
-| all 196,615 pool labels | | | | 74.47 |
+| ogbn-products           | 500   | 2,000 | 5,000 | 20,000 |
+| ----------------------- | ----- | ----- | ----- | ------ |
+| random                  | 53.88 | 61.05 | 64.81 | 69.41  |
+| margin                  | 53.88 | 62.58 | 67.75 | 72.97  |
+| margin + pseudo-labels  | 54.16 | 62.90 | 68.54 | 73.86  |
+| shift-margin            | 53.88 | 57.76 | 65.40 | 72.82  |
+| all 196,615 pool labels |       |       |       | 74.47  |
 
 ### RQ2: area under the learning curve and label savings
 
-| ogbn-arxiv run | AULC (%) | Savings | | ogbn-products run | AULC (%) | Savings |
-|---|---|---|---|---|---|---|
-| shift-margin + PL | 60.95 | 2.01× | | margin + PL | 65.08 | 1.83× |
-| shift-margin | 60.75 | 1.94× | | margin | 64.51 | 1.68× |
-| margin + PL | 60.70 | 1.84× | | random + PL | 63.02 | 1.12× |
-| margin | 60.57 | 1.76× | | shift-margin + PL | 62.51 | 1.13× |
-| BADGE | 60.29 | 1.62× | | random | 62.45 | 1.00× |
-| BALD | 60.11 | 1.60× | | shift-margin | 62.25 | 1.07× |
-| entropy | 59.85 | 1.45× | | | | |
-| random | 59.15 | 1.00× | | | | |
-| TypiClust | 58.47 | 0.95× | | | | |
-| AGE | 57.00 | 0.72× | | | | |
-| degree | 53.66 | – | | | | |
+| ogbn-arxiv run    | AULC (%) | Savings |     | ogbn-products run | AULC (%) | Savings |
+| ----------------- | -------- | ------- | --- | ----------------- | -------- | ------- |
+| shift-margin + PL | 60.95    | 2.01×   |     | margin + PL       | 65.08    | 1.83×   |
+| shift-margin      | 60.75    | 1.94×   |     | margin            | 64.51    | 1.68×   |
+| margin + PL       | 60.70    | 1.84×   |     | random + PL       | 63.02    | 1.12×   |
+| margin            | 60.57    | 1.76×   |     | shift-margin + PL | 62.51    | 1.13×   |
+| BADGE             | 60.29    | 1.62×   |     | random            | 62.45    | 1.00×   |
+| BALD              | 60.11    | 1.60×   |     | shift-margin      | 62.25    | 1.07×   |
+| entropy           | 59.85    | 1.45×   |     |                   |          |         |
+| random            | 59.15    | 1.00×   |     |                   |          |         |
+| TypiClust         | 58.47    | 0.95×   |     |                   |          |         |
+| AGE               | 57.00    | 0.72×   |     |                   |          |         |
+| degree            | 53.66    | –       |     |                   |          |         |
 
 At 9,094 ogbn-arxiv labels, shift-margin (+1.81), BADGE (+1.74), BALD (+1.68) and margin (+1.61) beat random after
 Holm correction; degree selection is significantly worse (−4.34).
@@ -251,27 +251,25 @@ Holm correction; degree selection is significantly worse (−4.34).
 
 <p align="center"><img src="docs/images/correct_and_smooth.png" width="65%" alt="Correct and Smooth interaction with active learning"></p>
 
-
-| | Gain over random, raw | Gain over random, after C&S | Interaction |
-|---|---|---|---|
-| arxiv margin | 1.61 | 0.94 | −0.67 |
-| arxiv shift-margin | 1.81 | 0.99 | −0.82 |
-| products margin | 3.56 | 4.61 | +1.05 |
-| products shift-margin | 3.41 | 4.06 | +0.66 |
+|                       | Gain over random, raw | Gain over random, after C&S | Interaction |
+| --------------------- | --------------------- | --------------------------- | ----------- |
+| arxiv margin          | 1.61                  | 0.94                        | −0.67       |
+| arxiv shift-margin    | 1.81                  | 0.99                        | −0.82       |
+| products margin       | 3.56                  | 4.61                        | +1.05       |
+| products shift-margin | 3.41                  | 4.06                        | +0.66       |
 
 ### RQ4: explanation fidelity (ogbn-arxiv, 2,244 explained predictions)
 
 <p align="center"><img src="docs/images/explanations.png" width="75%" alt="Explanation necessity per method"></p>
 
-
-| Method | Necessity (remove) | Necessity (mask) | Sufficiency | Stability across seeds |
-|---|---|---|---|---|
-| occlusion | 0.741 | 0.772 | 0.869 | 3.6× chance |
-| integrated gradients | 0.675 | 0.673 | 0.857 | 4.7× chance |
-| saliency | 0.667 | 0.726 | 0.818 | – |
-| edges at the node | 0.453 | 0.552 | 0.609 | – |
-| GNNExplainer | 0.216 | 0.232 | 0.434 | 1.2× chance |
-| random edges | 0.173 | 0.184 | 0.432 | 1.0× |
+| Method               | Necessity (remove) | Necessity (mask) | Sufficiency | Stability across seeds |
+| -------------------- | ------------------ | ---------------- | ----------- | ---------------------- |
+| occlusion            | 0.741              | 0.772            | 0.869       | 3.6× chance            |
+| integrated gradients | 0.675              | 0.673            | 0.857       | 4.7× chance            |
+| saliency             | 0.667              | 0.726            | 0.818       | –                      |
+| edges at the node    | 0.453              | 0.552            | 0.609       | –                      |
+| GNNExplainer         | 0.216              | 0.232            | 0.434       | 1.2× chance            |
+| random edges         | 0.173              | 0.184            | 0.432       | 1.0×                   |
 
 ### Presentation
 
@@ -310,19 +308,19 @@ Cs_581_final_project/
 └── proposal/                 project proposal slides
 ```
 
-| Module | Purpose |
-|---|---|
-| `src/data.py` | OGB / Planetoid / synthetic loading, splits, SIGN feature propagation, caching |
-| `src/select.py` | all selection strategies and the audited label oracle |
-| `src/learners.py` | SIGN-style network, GraphSAGE, MLP training |
-| `src/run.py` | active-learning loop and command-line entry point |
-| `src/pseudo.py` | class-balanced and threshold pseudo-labeling |
-| `src/cs.py` | Correct & Smooth |
-| `src/explain.py` | GNNExplainer, saliency, integrated gradients, occlusion, fidelity and stability |
-| `src/analyze.py` | AULC, paired statistics, Holm, permutation tests, power, Friedman, primary comparison |
-| `src/baseline.py` | Gate 1 all-label baselines vs the OGB leaderboard |
-| `src/deep.py`, `src/extras.py` | diagnostics: calibration, pseudo-label grid, per-class, transfer, robustness, curve fits |
-| `src/report.py`, `src/latex.py` | REPORT.md / .html and LaTeX tables from the result files |
+| Module                          | Purpose                                                                                  |
+| ------------------------------- | ---------------------------------------------------------------------------------------- |
+| `src/data.py`                   | OGB / Planetoid / synthetic loading, splits, SIGN feature propagation, caching           |
+| `src/select.py`                 | all selection strategies and the audited label oracle                                    |
+| `src/learners.py`               | SIGN-style network, GraphSAGE, MLP training                                              |
+| `src/run.py`                    | active-learning loop and command-line entry point                                        |
+| `src/pseudo.py`                 | class-balanced and threshold pseudo-labeling                                             |
+| `src/cs.py`                     | Correct & Smooth                                                                         |
+| `src/explain.py`                | GNNExplainer, saliency, integrated gradients, occlusion, fidelity and stability          |
+| `src/analyze.py`                | AULC, paired statistics, Holm, permutation tests, power, Friedman, primary comparison    |
+| `src/baseline.py`               | Gate 1 all-label baselines vs the OGB leaderboard                                        |
+| `src/deep.py`, `src/extras.py`  | diagnostics: calibration, pseudo-label grid, per-class, transfer, robustness, curve fits |
+| `src/report.py`, `src/latex.py` | REPORT.md / .html and LaTeX tables from the result files                                 |
 
 ---
 
@@ -344,9 +342,9 @@ Or run everything in the browser: [![Open In Colab](https://colab.research.googl
 Each notebook writes the code to `src/` and `tests/`, runs the 144 tests, runs the experiments and writes everything
 to `results/`. Finished steps are skipped when a notebook is run again, so a stopped run can be resumed.
 
-| Notebook | Hardware | Approximate time |
-|---|---|---|
-| `run_on_colab_T4_gpu.ipynb` | Google Colab, T4 GPU | a few hours |
+| Notebook                    | Hardware             | Approximate time |
+| --------------------------- | -------------------- | ---------------- |
+| `run_on_colab_T4_gpu.ipynb` | Google Colab, T4 GPU | a few hours      |
 
 ogbn-products needs about 10 GB of free RAM, or a GPU.
 
@@ -402,11 +400,10 @@ GitHub's **"Cite this repository"** button (from [`CITATION.cff`](CITATION.cff))
 
 ## Individual contributions
 
-- **Nabonita Das** (project lead, majority of the work): chose the topic, datasets and research questions; designed the
+- **Nabonita Das** (project lead, majority of the work): chose the topic, designed the
   experimental protocol, hypotheses and statistical analysis; implemented and tested the pipeline; ran every experiment
-  (lab GPU, Mac, Colab); analysed and verified all results; wrote the report, built the presentation and this repository.
-- **Masood Hadi**: helped with the literature review on active learning, checked result tables, proofread the report and
-  helped rehearse the presentation.
+  (lab GPU, Mac, Colab).
+- **Masood Hadi**: helped with the datasets and research questions;analysed and verified all results; wrote the report, built the presentation and this repository. literature review on active learning, checked result tables, proofread the report and helped rehearse the presentation.
 
 ## Generative AI disclosure
 
